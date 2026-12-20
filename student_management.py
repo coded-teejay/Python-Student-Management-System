@@ -1,4 +1,21 @@
 import sqlite3
+
+def initialize_database():
+    connection = sqlite3.connect("students.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS Students (
+            StudentID INTEGER PRIMARY KEY,
+            Name TEXT,
+            Course TEXT,
+            Score INTEGER
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
 # connection = sqlite3.connect("students.db")
 # cursor = connection.cursor()
 
@@ -247,4 +264,5 @@ def run_menu():
                 delete_student(student_id)
         elif choice == "6":
             print("Exiting Student Management System...")
+initialize_database()
 run_menu()
