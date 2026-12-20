@@ -1,5 +1,10 @@
 import sqlite3
 
+ADD_STUDENT_CANCEL_MESSAGE = "This addition was cancelled."
+SEARCH_STUDENT_MESSAGE = "Search cancelled."
+UPDATE_STUDENT_MESSAGE = "Update cancelled."
+DELETE_STUDENT_MESSAGE = "Deletion cancelled."
+
 def initialize_database():
     connection = sqlite3.connect("students.db")
     cursor = connection.cursor()
@@ -54,12 +59,6 @@ def initialize_database():
 # results = cursor.fetchall()
 # print(results)
 # connection.close()
-
-
-
-
-
-
 
 
 
@@ -223,19 +222,19 @@ def run_menu():
         if choice == "1":
             student_id = get_student_id()
             if student_id is None:
-                print("This addition was cancelled.")
+                print(ADD_STUDENT_CANCEL_MESSAGE)
             else:
                 name = get_student_name()
                 if name is None:
-                    print("This addition was cancelled.")
+                    print(ADD_STUDENT_CANCEL_MESSAGE)
                 else:
                     course = get_course()
                     if course is None:
-                        print("This addition was cancelled.")
+                        print(ADD_STUDENT_CANCEL_MESSAGE)
                     else:
                         score = get_score()
                         if score is None:
-                            print("This addition was cancelled.")
+                            print(ADD_STUDENT_CANCEL_MESSAGE)
                         else:
                             add_student(student_id, name, course, score)
         elif choice == "2":
@@ -243,23 +242,23 @@ def run_menu():
         elif choice == "3":
             student_id = get_student_id()
             if student_id is None:
-                print("Search cancelled.")
+                print(SEARCH_STUDENT_MESSAGE)
             else:       
                 search_student(student_id)
         elif choice == "4":
             student_id = get_student_id()
             if student_id is None:
-                print("Update cancelled.")
+                print(UPDATE_STUDENT_MESSAGE)
             else:
                 new_score = get_score()
                 if new_score is None:
-                    print("Update cancelled.")
+                    print(UPDATE_STUDENT_MESSAGE)
                 else:
                     update_student_score(student_id, new_score)
         elif choice == "5":
             student_id = get_student_id()
             if student_id is None:
-                print("Deletion cancelled.")
+                print(DELETE_STUDENT_MESSAGE)
             else:
                 delete_student(student_id)
         elif choice == "6":
